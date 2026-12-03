@@ -51,6 +51,8 @@ Seite in Safari öffnen → Tab **„Abo & Widget“**.
      Qualifying/Sprint/Rennen oder nur Rennen). Danach **„Ans Widget senden“**. Beim ersten Mal
      Mitteilungen für Scriptable **erlauben**. Die Erinnerungen plant Scriptable direkt am iPhone für die
      nächsten 8 Tage und erneuert sie bei jeder Widget-Aktualisierung.
+     **Ergebnis-Push** (Standard: an): Sobald ein neues Qualifying-, Sprint- oder Rennergebnis der gewählten
+     Serien online ist, meldet das Widget die Top 3. Die Mitteilung kommt bei der nächsten Widget-Aktualisierung.
   7. **Parameter** (optional, nur für ein zusätzliches Widget mit anderer Serie): `MOTOGP` ·
      `F1,DTM` · `race` – der Parameter hat Vorrang vor der Auswahl aus der App.
      Kürzel: `F1`, `DTM`, `IMSA`, `GTWC`, `WEC`, `WRC`, `INDYCAR`, `NASCAR`, `MOTOGP`

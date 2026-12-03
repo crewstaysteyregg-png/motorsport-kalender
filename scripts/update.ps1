@@ -1056,10 +1056,17 @@ function Update-MOTOGP {
   }
 
   $seasons = Arr (Get-Json "$MgpApi/results/seasons")
-  $cur = $seasons | Where-Object { $_.current } | Select-Object -First 1
-  $cats = Arr (Get-Json "$MgpApi/results/categories?seasonUuid=$($cur.id)")
-  $cat = ($cats | Where-Object { $_.name -match '^MotoGP' } | Select-Object -First 1).id
-  $evs = Arr (Get-Json "$MgpApi/results/events?seasonUuid=$($cur.id)&isFinished=true") | Where-Object { -not $_.test } | Sort-Object { $_.date_start }
+  # Nach dem Saisonwechsel hat die neue Saison noch keine Ergebnisse: dann die letzte mit Ergebnissen nehmen
+  $cands = @($seasons | Sort-Object { [int]$_.year } -Descending | Where-Object { [int]$_.year -le (Get-Date).Year + 1 } | Select-Object -First 3)
+  $cur = $null; $cat = $null; $evs = @()
+  foreach ($cand in $cands) {
+    $cats = Arr (Get-Json "$MgpApi/results/categories?seasonUuid=$($cand.id)")
+    $cat = ($cats | Where-Object { $_.name -match '^MotoGP' } | Select-Object -First 1).id
+    if (-not $cat) { continue }
+    $evs = @(Arr (Get-Json "$MgpApi/results/events?seasonUuid=$($cand.id)&isFinished=true") | Where-Object { -not $_.test } | Sort-Object { $_.date_start })
+    $cur = $cand
+    if ($evs.Count) { break }
+  }
   $results = @()
   foreach ($e in $evs) {
     $ss = Arr (Get-Json "$MgpApi/results/sessions?eventUuid=$($e.id)&categoryUuid=$cat")
@@ -1087,7 +1094,8 @@ function Update-MOTOGP {
   }
 
   $standings = $null
-  $st = Get-Json "$MgpApi/results/standings?seasonUuid=$($cur.id)&categoryUuid=$cat"
+  $st = $null
+  try { $st = Get-Json "$MgpApi/results/standings?seasonUuid=$($cur.id)&categoryUuid=$cat" } catch { Write-Log "  MotoGP-Stand nicht abrufbar: $($_.Exception.Message)" }
   $rows = foreach ($x in (Arr $st.classification)) { [ordered]@{ pos = "$($x.position)"; name = $x.rider.full_name; team = $x.team.name; pts = "$($x.points)"; wins = "$($x.race_wins)" } }
   if (@($rows).Count) { $standings = [ordered]@{ season = [int]$cur.year; tables = @([ordered]@{ title = 'Fahrer'; rows = @($rows) }) } }
   return @{ events = $events; results = $results; standings = $standings }
@@ -1197,7 +1205,13 @@ foreach ($code in $SeriesInfo.Keys) {
     Write-Log "Aktualisiere $code ..."
     try {
       $data = & "Update-$code"
-      Save-Json ([ordered]@{ series = $code; updated = (To-Utc $Now); events = @($data.results) }) (Join-Path $dataDir "results/$($code.ToLowerInvariant()).json")
+      $resFile = Join-Path $dataDir "results/$($code.ToLowerInvariant()).json"
+      $oldRes = Read-JsonFile $resFile
+      if (@($data.results).Count -or -not ($oldRes -and @(Arr $oldRes.events).Count)) {
+        Save-Json ([ordered]@{ series = $code; updated = (To-Utc $Now); events = @($data.results) }) $resFile
+      } else {
+        Write-Log "  $code liefert (noch) keine Ergebnisse, bisherige bleiben erhalten"
+      }
       $meta.series[$code] = [ordered]@{ ok = $true; updated = (To-Utc $Now); events = @($data.events).Count; results = @($data.results).Count }
       Write-Log "  $code ok: $(@($data.events).Count) Termine, $(@($data.results).Count) Ergebnis-Events"
     } catch {
@@ -1210,6 +1224,7 @@ foreach ($code in $SeriesInfo.Keys) {
   if ($data) {
     foreach ($e in $data.events) { $allEvents.Add($e) | Out-Null }
     if ($data.standings) { $standings[$code] = $data.standings }
+    elseif ($oldStandings -and $oldStandings.$code) { $standings[$code] = $oldStandings.$code }
   } else {
     # alte Daten dieser Serie weiterverwenden
     if ($oldEvents) { foreach ($e in (Arr $oldEvents.events | Where-Object { $_.series -eq $code -and $_.source -notmatch 'manuell' })) { $allEvents.Add($e) | Out-Null } }
@@ -1225,6 +1240,24 @@ $events = @($merged | Where-Object { $_.end -ge $KeepFrom } | Sort-Object { $_.s
 Save-Json ([ordered]@{ updated = (To-Utc $Now); timezone = 'Europe/Vienna'; events = $events }) (Join-Path $dataDir 'events.json')
 Save-Json $standings (Join-Path $dataDir 'standings.json')
 Save-Json $meta (Join-Path $dataDir 'meta.json')
+
+# Kleine Übersicht der neuesten Ergebnisse (für die Ergebnis-Push im Widget)
+$latest = @()
+foreach ($code in $SeriesInfo.Keys) {
+  $res = Read-JsonFile (Join-Path $dataDir "results/$($code.ToLowerInvariant()).json")
+  if (-not $res) { continue }
+  foreach ($e in @(Arr $res.events | Sort-Object { "$($_.date)" } -Descending | Select-Object -First 2)) {
+    foreach ($s in (Arr $e.sessions)) {
+      $rows = @(Arr $s.rows | Where-Object { "$($_.pos)" -match '^\d+$' } | Sort-Object { [int]"$($_.pos)" } | Select-Object -First 3)
+      if (-not $rows.Count) { continue }
+      $latest += , [ordered]@{
+        id = "$($e.id)|$($s.name)"; series = $code; event = $e.name; session = $s.name; type = $s.type; date = "$($e.date)"
+        top = @($rows | ForEach-Object { [ordered]@{ pos = "$($_.pos)"; driver = "$($_.driver)"; team = "$($_.team)" } })
+      }
+    }
+  }
+}
+Save-Json ([ordered]@{ updated = (To-Utc $Now); results = @($latest) }) (Join-Path $dataDir 'latest.json')
 
 $calDir = Join-Path $Root 'calendar'
 Write-Ics $events 'Motorsport (alle Serien)' (Join-Path $calDir 'alle.ics')

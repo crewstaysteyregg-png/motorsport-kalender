@@ -52,7 +52,8 @@ function normalizeSettings(s) {
     notify: {
       on: !!n.on,
       minutes: (Array.isArray(n.minutes) ? n.minutes : [15]).map(Number).filter(m => m >= 0 && m <= 10080).slice(0, 6),
-      types: ['all', 'quali_race', 'race'].includes(n.types) ? n.types : 'all'
+      types: ['all', 'quali_race', 'race'].includes(n.types) ? n.types : 'all',
+      results: n.results !== false
     }
   };
 }
@@ -215,6 +216,8 @@ function pickTargets(list) {
 function nextRefresh(next) {
   const now = Date.now();
   const marks = [now + 15 * 60e3];
+  // Nach Qualifying/Sprint/Rennen öfter nachsehen, damit die Ergebnis-Push bald kommt
+  if (settings.notify.results && lastSessionEnd && now - lastSessionEnd < 4 * 3600e3) marks.push(now + 10 * 60e3);
   if (next) {
     if (next.start.getTime() - now < 3 * 3600e3) marks.push(now + 5 * 60e3);
     marks.push(next.start.getTime() + 15e3);
@@ -362,10 +365,73 @@ async function scheduleNotifications(events) {
   return count;
 }
 
+// ---------- Ergebnis-Push: Mitteilung, sobald ein neues Ergebnis online ist
+const SEEN_KEY = 'motorsport-kalender-seen';
+const RESULT_TYPES = ['quali', 'sprintquali', 'sprint', 'race'];
+
+// Ende der letzten Qualifying-/Sprint-/Rennen-Session der gewählten Serien (für häufigeres Nachsehen)
+function findLastSessionEnd(events) {
+  const series = settings.series.length ? settings.series : Object.keys(SERIES);
+  const now = Date.now();
+  let last = 0;
+  for (const ev of events) {
+    if (!series.includes(ev.series)) continue;
+    for (const s of ev.sessions || []) {
+      if (s.allDay || !RESULT_TYPES.includes(s.type)) continue;
+      let end = new Date(s.end).getTime();
+      const start = new Date(s.start).getTime();
+      if (end <= start) end = start + (s.type === 'race' ? 2 : 1) * 3600e3;
+      if (end <= now && end > last) last = end;
+    }
+  }
+  return last;
+}
+
+function shortDriver(d) { const p = String(d).split(' / '); return p.length > 2 ? p.slice(0, 2).join(' / ') + ' u. a.' : p.join(' / '); }
+
+async function notifyResults() {
+  if (!settings.notify.results) return 0;
+  let latest;
+  try {
+    const req = new Request(BASE_URL + 'data/latest.json?t=' + Date.now());
+    req.timeoutInterval = 15;
+    latest = await req.loadJSON();
+  } catch (e) { return 0; }
+  const items = (latest && latest.results) || [];
+  if (!items.length) return 0;
+
+  let seen = null;
+  try { if (Keychain.contains(SEEN_KEY)) seen = JSON.parse(Keychain.get(SEEN_KEY)); } catch (e) { seen = null; }
+  const save = ids => { try { Keychain.set(SEEN_KEY, JSON.stringify(ids.slice(-400))); } catch (e) { /* egal */ } };
+  // Erster Lauf: vorhandene Ergebnisse nur merken, nicht melden
+  if (!Array.isArray(seen)) { save(items.map(x => x.id)); return 0; }
+
+  const series = settings.series.length ? settings.series : Object.keys(SERIES);
+  const t = settings.notify.types;
+  const wanted = x => series.includes(x.series) && (t !== 'race' || x.type === 'race');
+  const fresh = items.filter(x => !seen.includes(x.id));
+  const recent = Date.now() - 4 * 864e5;
+  let count = 0;
+  for (const x of fresh.filter(x => wanted(x) && new Date(x.date).getTime() > recent).slice(0, 5)) {
+    const n = new Notification();
+    n.identifier = 'mk-res-' + x.id;
+    n.threadIdentifier = 'motorsport-ergebnisse';
+    n.title = `🏆 ${SERIES[x.series].short} · ${shortName(x.event)} – ${x.session}`;
+    n.body = x.top.map(r => `${r.pos}. ${shortDriver(r.driver)}${r.team ? ' (' + r.team + ')' : ''}`).join('\n');
+    n.openURL = BASE_URL;
+    n.sound = 'default';
+    try { await n.schedule(); count++; } catch (e) { /* keine Berechtigung */ }
+  }
+  save(seen.concat(fresh.map(x => x.id)));
+  return count;
+}
+
 // ---------- Start
 const data = await loadData();
 let planned = 0;
+let lastSessionEnd = 0;
 try { if (data) planned = await scheduleNotifications(data.events); } catch (e) { /* Widget trotzdem zeigen */ }
+try { if (data) lastSessionEnd = findLastSessionEnd(data.events); await notifyResults(); } catch (e) { /* Widget trotzdem zeigen */ }
 
 if (justSaved && !config.runsInWidget && !config.runsInAccessoryWidget) {
   const a = new Alert();
@@ -374,7 +440,7 @@ if (justSaved && !config.runsInWidget && !config.runsInAccessoryWidget) {
   const push = settings.notify.on
     ? `${settings.notify.minutes.map(fmtLead).join(' + ')} vorher · ${planned} Erinnerungen für die nächsten Tage geplant`
     : 'aus';
-  a.message = `Serien: ${ser}\nCountdown: ${settings.target === 'race' ? 'nächstes Rennen' : 'nächste Session'}\nPush: ${push}\n\nDas Widget am Home-Bildschirm übernimmt das, sobald iOS es neu lädt (meist nach wenigen Minuten). Sofort: Widget lange drücken → „Widget bearbeiten“ → außerhalb tippen.`;
+  a.message = `Serien: ${ser}\nCountdown: ${settings.target === 'race' ? 'nächstes Rennen' : 'nächste Session'}\nPush: ${push}\nErgebnis-Push: ${settings.notify.results ? 'an' : 'aus'}\n\nDas Widget am Home-Bildschirm übernimmt das, sobald iOS es neu lädt (meist nach wenigen Minuten). Sofort: Widget lange drücken → „Widget bearbeiten“ → außerhalb tippen.`;
   a.addAction('OK');
   await a.present();
 }

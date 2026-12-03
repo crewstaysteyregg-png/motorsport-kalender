@@ -41,7 +41,7 @@
       saved: Date.now(),
       series: state.enabled.length === ORDER.length ? [] : state.enabled.slice(),
       target: state.target,
-      notify: { on: !!state.push.on, minutes: state.push.minutes.slice(), types: state.push.types }
+      notify: { on: !!state.push.on, minutes: state.push.minutes.slice(), types: state.push.types, results: state.push.results !== false }
     };
   }
   function sendToWidget() {
@@ -473,6 +473,9 @@
             <option value="quali_race" ${p.types === 'quali_race' ? 'selected' : ''}>Qualifying, Sprint &amp; Rennen</option>
             <option value="race" ${p.types === 'race' ? 'selected' : ''}>Nur Rennen</option>
           </select></div>
+        <div class="setrow"><span class="setlabel">Ergebnisse</span><div>
+          <label class="switch"><input type="checkbox" id="pushResults" ${p.results !== false ? 'checked' : ''}><span class="switch__ui"></span><span>${p.results !== false ? 'Push, sobald ein Ergebnis da ist' : 'Ergebnis-Push aus'}</span></label>
+          <p class="hint">Nach jedem Qualifying, Sprint und Rennen der gewählten Serien mit den Top 3${p.on && p.types === 'race' ? ' (nur Rennen, wie oben eingestellt)' : ''}. Die Mitteilung kommt, sobald iOS das Widget das nächste Mal aktualisiert; das kann etwas dauern.</p></div></div>
         <div class="setrow"><span class="setlabel"></span><div>
           <button class="btn btn--primary" id="sendWidget">📲 Ans Widget senden</button>
           <p class="hint">Öffnet Scriptable und übernimmt die Einstellungen (Skript muss „Motorsport“ heißen). Beim ersten Mal fragt das iPhone, ob Scriptable Mitteilungen senden darf: <b>Erlauben</b>. Die Erinnerungen werden am iPhone geplant und bei jeder Widget-Aktualisierung erneuert.</p></div></div>
@@ -511,6 +514,7 @@
       if (m >= 1 && m <= 10080 && !state.push.minutes.includes(m) && state.push.minutes.length < 6) { state.push.minutes.push(m); state.push.minutes.sort((a, z) => z - a); savePush(); }
     });
     $('#pushTypes', el).addEventListener('change', (e) => { state.push.types = e.target.value; savePush(); });
+    $('#pushResults', el).addEventListener('change', (e) => { state.push.results = e.target.checked; savePush(); });
     $('#sendWidget', el).addEventListener('click', sendToWidget);
     const cw = $('#copyWidget', el);
     // Skript vorab laden: Safari erlaubt das Kopieren nur direkt beim Antippen, nicht nach einem Download.
