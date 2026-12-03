@@ -369,13 +369,11 @@ async function scheduleNotifications(events) {
 const SEEN_KEY = 'motorsport-kalender-seen';
 const RESULT_TYPES = ['quali', 'sprintquali', 'sprint', 'race'];
 
-// Ende der letzten Qualifying-/Sprint-/Rennen-Session der gewählten Serien (für häufigeres Nachsehen)
+// Ende der letzten Qualifying-/Sprint-/Rennen-Session aller Serien (für häufigeres Nachsehen)
 function findLastSessionEnd(events) {
-  const series = settings.series.length ? settings.series : Object.keys(SERIES);
   const now = Date.now();
   let last = 0;
   for (const ev of events) {
-    if (!series.includes(ev.series)) continue;
     for (const s of ev.sessions || []) {
       if (s.allDay || !RESULT_TYPES.includes(s.type)) continue;
       let end = new Date(s.end).getTime();
@@ -406,12 +404,13 @@ async function notifyResults() {
   // Erster Lauf: vorhandene Ergebnisse nur merken, nicht melden
   if (!Array.isArray(seen)) { save(items.map(x => x.id)); return 0; }
 
-  const series = settings.series.length ? settings.series : Object.keys(SERIES);
-  const t = settings.notify.types;
-  const wanted = x => series.includes(x.series) && (t !== 'race' || x.type === 'race');
+  // Ergebnis-Push gilt für alle Serien und alle Ergebnisse (Qualifying, Sprint, Rennen)
+  const wanted = x => !!SERIES[x.series] && RESULT_TYPES.includes(x.type);
   const fresh = items.filter(x => !seen.includes(x.id));
   const recent = Date.now() - 4 * 864e5;
   let count = 0;
+  // höchstens 5 pro Durchlauf; der Rest bleibt offen und kommt beim nächsten Mal
+  const later = fresh.filter(x => wanted(x) && new Date(x.date).getTime() > recent).slice(5).map(x => x.id);
   for (const x of fresh.filter(x => wanted(x) && new Date(x.date).getTime() > recent).slice(0, 5)) {
     const n = new Notification();
     n.identifier = 'mk-res-' + x.id;
@@ -422,7 +421,7 @@ async function notifyResults() {
     n.sound = 'default';
     try { await n.schedule(); count++; } catch (e) { /* keine Berechtigung */ }
   }
-  save(seen.concat(fresh.map(x => x.id)));
+  save(seen.concat(fresh.map(x => x.id).filter(id => !later.includes(id))));
   return count;
 }
 

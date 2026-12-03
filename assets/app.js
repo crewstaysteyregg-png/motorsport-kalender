@@ -475,7 +475,7 @@
           </select></div>
         <div class="setrow"><span class="setlabel">Ergebnisse</span><div>
           <label class="switch"><input type="checkbox" id="pushResults" ${p.results !== false ? 'checked' : ''}><span class="switch__ui"></span><span>${p.results !== false ? 'Push, sobald ein Ergebnis da ist' : 'Ergebnis-Push aus'}</span></label>
-          <p class="hint">Nach jedem Qualifying, Sprint und Rennen der gewählten Serien mit den Top 3${p.on && p.types === 'race' ? ' (nur Rennen, wie oben eingestellt)' : ''}. Die Mitteilung kommt, sobald iOS das Widget das nächste Mal aktualisiert; das kann etwas dauern.</p></div></div>
+          <p class="hint">Nach jedem Qualifying, Sprint und Rennen aller Serien mit den Top 3 – unabhängig von der Serien-Auswahl. Die Mitteilung kommt, sobald iOS das Widget das nächste Mal aktualisiert; das kann etwas dauern.</p></div></div>
         <div class="setrow"><span class="setlabel"></span><div>
           <button class="btn btn--primary" id="sendWidget">📲 Ans Widget senden</button>
           <p class="hint">Öffnet Scriptable und übernimmt die Einstellungen (Skript muss „Motorsport“ heißen). Beim ersten Mal fragt das iPhone, ob Scriptable Mitteilungen senden darf: <b>Erlauben</b>. Die Erinnerungen werden am iPhone geplant und bei jeder Widget-Aktualisierung erneuert.</p></div></div>
