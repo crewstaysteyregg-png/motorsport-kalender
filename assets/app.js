@@ -106,20 +106,44 @@
 
   // ------------------------------------------------------------ Daten
   async function getJson(url) {
-    const r = await fetch(url + (url.includes('?') ? '&' : '?') + 'v=' + Math.floor(Date.now() / 6e5), { cache: 'no-cache' });
+    const r = await fetch(url + (url.includes('?') ? '&' : '?') + 'v=' + Date.now(), { cache: 'no-store' });
     if (!r.ok) throw new Error(url + ': ' + r.status);
     return r.json();
+  }
+
+  // Lädt Termine, Stände und Status. Gibt true zurück, wenn es neue Daten gab.
+  async function loadData() {
+    const [ev, meta, st] = await Promise.all([getJson('data/events.json'), getJson('data/meta.json').catch(() => null), getJson('data/standings.json').catch(() => ({}))]);
+    const isNew = ev.updated !== state.updated;
+    state.updated = ev.updated;
+    state.events = ev.events || [];
+    state.meta = meta;
+    state.standings = st || {};
+    if (isNew) state.results = {};   // Ergebnisse beim nächsten Anzeigen frisch laden
+    const u = new Date(ev.updated);
+    $('#updated').textContent = 'Aktualisiert: ' + fDay.format(u) + ', ' + fTime.format(u) + ' Uhr';
+    return isNew;
+  }
+
+  // Selbst-Aktualisierung: alle 5 Minuten und beim Zurückkehren in die App nach neuen Daten fragen
+  // (der Server holt sie nach jedem Qualifying, Sprint und Rennen).
+  let lastCheck = Date.now();
+  async function refresh() {
+    lastCheck = Date.now();
+    try {
+      if (await loadData()) {
+        state.resEvent = null; state.resSession = -1;   // Ergebnisse: zum neuesten Rennen springen
+        renderFooter();
+        lastHeroKey = null; tick();
+        if (state.view !== 'sync') { const y = window.scrollY; renderView(); window.scrollTo(0, y); }
+      }
+    } catch (e) { /* offline – beim nächsten Mal */ }
   }
 
   async function init() {
     bindStatic();
     try {
-      const [ev, meta, st] = await Promise.all([getJson('data/events.json'), getJson('data/meta.json').catch(() => null), getJson('data/standings.json').catch(() => ({}))]);
-      state.events = ev.events || [];
-      state.meta = meta;
-      state.standings = st || {};
-      const u = new Date(ev.updated);
-      $('#updated').textContent = 'Aktualisiert: ' + fDay.format(u) + ', ' + fTime.format(u) + ' Uhr';
+      await loadData();
     } catch (e) {
       $('#updated').textContent = 'Daten konnten nicht geladen werden.';
       console.error(e);
@@ -129,6 +153,11 @@
     setView(state.view);
     tick();
     setInterval(tick, 1000);
+    setInterval(() => { if (!document.hidden) refresh(); }, 5 * 6e4);
+    const onReturn = () => { if (!document.hidden && Date.now() - lastCheck > 6e4) refresh(); };
+    document.addEventListener('visibilitychange', onReturn);
+    window.addEventListener('focus', onReturn);
+    window.addEventListener('online', refresh);
   }
 
   function visibleEvents() { return state.events.filter(e => state.enabled.includes(e.series)); }

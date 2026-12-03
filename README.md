@@ -5,8 +5,9 @@ Web-App mit Terminen, Ergebnissen und Meisterschaftsständen für
 IndyCar, NASCAR Cup Series und MotoGP** – dazu
 Kalender-Abos für das iPhone und ein Scriptable-Widget mit Race-Countdown.
 
-Alles läuft kostenlos auf GitHub: Ein automatischer Job holt 4× täglich neue
-Termine, Ergebnisse und Stände und veröffentlicht die Seite neu.
+Alles läuft kostenlos auf GitHub: Ein automatischer Job holt 4× täglich und nach jedem
+Qualifying, Sprint und Rennen neue Termine, Ergebnisse und Stände und veröffentlicht die Seite neu.
+Die geöffnete App lädt neue Daten selbst nach (alle 5 Minuten und beim Zurückwechseln).
 
 ---
 
@@ -27,7 +28,8 @@ Termine, Ergebnisse und Stände und veröffentlicht die Seite neu.
    **Run workflow**. Nach 2–3 Minuten ist die Seite online unter
    `https://DEIN-NAME.github.io/motorsport-kalender/`
 
-Ab dann aktualisiert sich alles automatisch (06:15, 12:15, 18:15, 00:15 Uhr).
+Ab dann aktualisiert sich alles automatisch: um ca. 06, 12, 18 und 00 Uhr und nach jedem
+Qualifying, Sprint oder Rennen alle 20 Minuten, bis die Ergebnisse da sind (`scripts/needs-update.ps1`).
 
 ## 2. iPhone
 

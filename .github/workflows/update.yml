@@ -2,8 +2,10 @@ name: Termine aktualisieren & veröffentlichen
 
 on:
   schedule:
-    # Wiener Zeit ca. 06:15, 12:15, 18:15 und 00:15 (UTC +1/+2)
-    - cron: '15 4,10,16,22 * * *'
+    # Alle 20 Minuten prüfen. Daten werden nur geholt, wenn es nötig ist:
+    # 4 feste Läufe am Tag (Wiener Zeit ca. 06, 12, 18, 00 Uhr) und nach jedem
+    # Qualifying, Sprint oder Rennen, bis die Ergebnisse da sind (scripts/needs-update.ps1).
+    - cron: '7,27,47 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -26,32 +28,53 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.publish.outputs.deploy }}
     steps:
       - uses: actions/checkout@v4
 
+      - name: Prüfen, ob neue Ergebnisse fällig sind
+        id: check
+        shell: pwsh
+        run: |
+          if ('${{ github.event_name }}' -ne 'schedule') { "run=true" | Out-File $env:GITHUB_OUTPUT -Append; exit 0 }
+          ./scripts/needs-update.ps1
+
       - name: Daten holen
+        if: steps.check.outputs.run == 'true'
         shell: pwsh
         run: ./scripts/update.ps1
 
       - name: Änderungen speichern
+        id: publish
+        if: steps.check.outputs.run == 'true'
         run: |
           git config user.name "motorsport-bot"
           git config user.email "motorsport-bot@users.noreply.github.com"
           git add data calendar
+          changed=false
           if git diff --cached --quiet; then
             echo "Keine Änderungen."
           else
             git commit -m "Termine & Ergebnisse aktualisiert"
-            git push
+            git pull --rebase -X theirs -q && git push
+            changed=true
+          fi
+          # Geplante Läufe ohne neue Daten müssen die Seite nicht neu veröffentlichen
+          if [ "$changed" = true ] || [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
           fi
 
       - uses: actions/configure-pages@v5
+        if: steps.publish.outputs.deploy == 'true'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.publish.outputs.deploy == 'true'
         with:
           path: .
 
   deploy:
     needs: update
+    if: needs.update.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
