@@ -37,8 +37,9 @@ jobs:
         id: check
         shell: pwsh
         run: |
-          if ('${{ github.event_name }}' -ne 'schedule') { "run=true" | Out-File $env:GITHUB_OUTPUT -Append; exit 0 }
           ./scripts/needs-update.ps1
+          # Manuell gestartet oder nach einem Push: immer aktualisieren
+          if ('${{ github.event_name }}' -ne 'schedule') { "run=true" | Out-File $env:GITHUB_OUTPUT -Append }
 
       - name: Daten holen
         if: steps.check.outputs.run == 'true'
