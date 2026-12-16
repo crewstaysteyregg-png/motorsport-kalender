@@ -9,119 +9,117 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:indycar-2027-st-petersburg-race@motorsport-kalender
-DTSTAMP:20261206T171809Z
-DTSTART;VALUE=DATE:20270307
-DTEND;VALUE=DATE:20270308
-SUMMARY:IndyCar · Streets of St. Petersburg · Rennen (Startzeit folgt)
+DTSTAMP:20261216T160943Z
+DTSTART:20270307T170000Z
+DTEND:20270307T193000Z
+SUMMARY:IndyCar · Firestone Grand Prix of St. Petersburg · Rennen
 LOCATION:Streets of St. Petersburg\, St. Petersburg\, Florida
-DESCRIPTION:IndyCar\nStreets of St. Petersburg\nZeiten ohne Gewähr. Quelle
- : indycar.com
+DESCRIPTION:IndyCar\nFirestone Grand Prix of St. Petersburg\nZeiten ohne Ge
+ währ. Quelle: indycar.com
 CATEGORIES:IndyCar
 END:VEVENT
 BEGIN:VEVENT
 UID:indycar-2027-st-petersburg-race@motorsport-kalender
-DTSTAMP:20261206T171809Z
-DTSTART;VALUE=DATE:20270307
-DTEND;VALUE=DATE:20270308
-SUMMARY:IndyCar · Streets of St. Petersburg · Rennen (Startzeit folgt)
+DTSTAMP:20261216T160943Z
+DTSTART:20270307T170000Z
+DTEND:20270307T193000Z
+SUMMARY:IndyCar · Firestone Grand Prix of St. Petersburg · Rennen
 LOCATION:Streets of St. Petersburg\, St. Petersburg\, Florida
-DESCRIPTION:IndyCar\nStreets of St. Petersburg\nZeiten ohne Gewähr. Quelle
- : indycar.com
+DESCRIPTION:IndyCar\nFirestone Grand Prix of St. Petersburg\nZeiten ohne Ge
+ währ. Quelle: indycar.com
 CATEGORIES:IndyCar
 END:VEVENT
 BEGIN:VEVENT
 UID:indycar-2027-st-petersburg-race@motorsport-kalender
-DTSTAMP:20261206T171809Z
-DTSTART;VALUE=DATE:20270307
-DTEND;VALUE=DATE:20270308
-SUMMARY:IndyCar · Streets of St. Petersburg · Rennen (Startzeit folgt)
-DESCRIPTION:IndyCar\nStreets of St. Petersburg\nZeiten ohne Gewähr. Quelle
- : indycar.com
+DTSTAMP:20261216T160943Z
+DTSTART:20270307T170000Z
+DTEND:20270307T193000Z
+SUMMARY:IndyCar · Firestone Grand Prix of St. Petersburg · Rennen
+LOCATION:Streets of St. Petersburg\, St. Petersburg\, Florida
+DESCRIPTION:IndyCar\nFirestone Grand Prix of St. Petersburg\nZeiten ohne Ge
+ währ. Quelle: indycar.com
 CATEGORIES:IndyCar
 END:VEVENT
 BEGIN:VEVENT
 UID:indycar-2027-st-petersburg-race@motorsport-kalender
-DTSTAMP:20261206T171809Z
-DTSTART;VALUE=DATE:20270307
-DTEND;VALUE=DATE:20270308
-SUMMARY:IndyCar · Streets of St. Petersburg · Rennen (Startzeit folgt)
-LOCATION:Streets of St. Petersburg\, St. Petersburg\, Florida
-DESCRIPTION:IndyCar\nStreets of St. Petersburg\nZeiten ohne Gewähr. Quelle
- : indycar.com
+DTSTAMP:20261216T160943Z
+DTSTART:20270307T170000Z
+DTEND:20270307T193000Z
+SUMMARY:IndyCar · Firestone Grand Prix of St. Petersburg · Rennen
+DESCRIPTION:IndyCar\nFirestone Grand Prix of St. Petersburg\nZeiten ohne Ge
+ währ. Quelle: indycar.com
 CATEGORIES:IndyCar
 END:VEVENT
 BEGIN:VEVENT
 UID:indycar-2027-phoenix-race@motorsport-kalender
-DTSTAMP:20261206T171809Z
-DTSTART;VALUE=DATE:20270313
-DTEND;VALUE=DATE:20270314
-SUMMARY:IndyCar · Phoenix Raceway · Rennen (Startzeit folgt)
+DTSTAMP:20261216T160943Z
+DTSTART:20270314T020000Z
+DTEND:20270314T043000Z
+SUMMARY:IndyCar · Wurth 250 · Rennen
 LOCATION:Phoenix Raceway\, Avondale\, Arizona
-DESCRIPTION:IndyCar\nPhoenix Raceway\nZeiten ohne Gewähr. Quelle: indycar.
- com
+DESCRIPTION:IndyCar\nWurth 250\nZeiten ohne Gewähr. Quelle: indycar.com
 CATEGORIES:IndyCar
 END:VEVENT
 BEGIN:VEVENT
 UID:indycar-2027-phoenix-race@motorsport-kalender
-DTSTAMP:20261206T171809Z
-DTSTART;VALUE=DATE:20270313
-DTEND;VALUE=DATE:20270314
-SUMMARY:IndyCar · Phoenix Raceway · Rennen (Startzeit folgt)
+DTSTAMP:20261216T160943Z
+DTSTART:20270314T020000Z
+DTEND:20270314T043000Z
+SUMMARY:IndyCar · Wurth 250 · Rennen
 LOCATION:Phoenix Raceway\, Avondale\, Arizona
-DESCRIPTION:IndyCar\nPhoenix Raceway\nZeiten ohne Gewähr. Quelle: indycar.
- com
+DESCRIPTION:IndyCar\nWurth 250\nZeiten ohne Gewähr. Quelle: indycar.com
 CATEGORIES:IndyCar
 END:VEVENT
 BEGIN:VEVENT
 UID:indycar-2027-arlington-race@motorsport-kalender
-DTSTAMP:20261206T171809Z
-DTSTART;VALUE=DATE:20270321
-DTEND;VALUE=DATE:20270322
-SUMMARY:IndyCar · Streets of Arlington · Rennen (Startzeit folgt)
+DTSTAMP:20261216T160943Z
+DTSTART:20270321T163000Z
+DTEND:20270321T190000Z
+SUMMARY:IndyCar · Java House Grand Prix of Arlington · Rennen
 LOCATION:Streets of Arlington\, Arlington\, Texas
-DESCRIPTION:IndyCar\nStreets of Arlington\nZeiten ohne Gewähr. Quelle: ind
- ycar.com
+DESCRIPTION:IndyCar\nJava House Grand Prix of Arlington\nZeiten ohne Gewäh
+ r. Quelle: indycar.com
 CATEGORIES:IndyCar
 END:VEVENT
 BEGIN:VEVENT
 UID:indycar-2027-arlington-race@motorsport-kalender
-DTSTAMP:20261206T171809Z
-DTSTART;VALUE=DATE:20270321
-DTEND;VALUE=DATE:20270322
-SUMMARY:IndyCar · Streets of Arlington · Rennen (Startzeit folgt)
+DTSTAMP:20261216T160943Z
+DTSTART:20270321T163000Z
+DTEND:20270321T190000Z
+SUMMARY:IndyCar · Java House Grand Prix of Arlington · Rennen
 LOCATION:Streets of Arlington\, Arlington\, Texas
-DESCRIPTION:IndyCar\nStreets of Arlington\nZeiten ohne Gewähr. Quelle: ind
- ycar.com
+DESCRIPTION:IndyCar\nJava House Grand Prix of Arlington\nZeiten ohne Gewäh
+ r. Quelle: indycar.com
 CATEGORIES:IndyCar
 END:VEVENT
 BEGIN:VEVENT
 UID:indycar-2027-barber-race@motorsport-kalender
-DTSTAMP:20261206T171809Z
-DTSTART;VALUE=DATE:20270404
-DTEND;VALUE=DATE:20270405
-SUMMARY:IndyCar · Barber Motorsports Park · Rennen (Startzeit folgt)
+DTSTAMP:20261216T160943Z
+DTSTART:20270404T170000Z
+DTEND:20270404T193000Z
+SUMMARY:IndyCar · Children's of Alabama Indy Grand Prix · Rennen
 LOCATION:Barber Motorsports Park\, Birmingham\, Alabama
-DESCRIPTION:IndyCar\nBarber Motorsports Park\nZeiten ohne Gewähr. Quelle: 
- indycar.com
+DESCRIPTION:IndyCar\nChildren's of Alabama Indy Grand Prix\nZeiten ohne Gew
+ ähr. Quelle: indycar.com
 CATEGORIES:IndyCar
 END:VEVENT
 BEGIN:VEVENT
 UID:indycar-2027-long-beach-race@motorsport-kalender
-DTSTAMP:20261206T171809Z
-DTSTART;VALUE=DATE:20270418
-DTEND;VALUE=DATE:20270419
-SUMMARY:IndyCar · Streets of Long Beach · Rennen (Startzeit folgt)
+DTSTAMP:20261216T160943Z
+DTSTART:20270418T213000Z
+DTEND:20270419T000000Z
+SUMMARY:IndyCar · Acura Grand Prix of Long Beach · Rennen
 LOCATION:Streets of Long Beach\, Long Beach\, California
-DESCRIPTION:IndyCar\nStreets of Long Beach\nZeiten ohne Gewähr. Quelle: in
- dycar.com
+DESCRIPTION:IndyCar\nAcura Grand Prix of Long Beach\nZeiten ohne Gewähr. Q
+ uelle: indycar.com
 CATEGORIES:IndyCar
 END:VEVENT
 BEGIN:VEVENT
 UID:indycar-2027-kansas-race@motorsport-kalender
-DTSTAMP:20261206T171809Z
-DTSTART;VALUE=DATE:20270508
-DTEND;VALUE=DATE:20270509
-SUMMARY:IndyCar · Kansas Speedway · Rennen (Startzeit folgt)
+DTSTAMP:20261216T160943Z
+DTSTART:20270508T190000Z
+DTEND:20270508T213000Z
+SUMMARY:IndyCar · Kansas Speedway · Rennen
 LOCATION:Kansas Speedway\, Kansas City\, Kansas
 DESCRIPTION:IndyCar\nKansas Speedway\nZeiten ohne Gewähr. Quelle: indycar.
  com
@@ -129,23 +127,21 @@ CATEGORIES:IndyCar
 END:VEVENT
 BEGIN:VEVENT
 UID:indycar-2027-indianapolis-race@motorsport-kalender
-DTSTAMP:20261206T171809Z
-DTSTART;VALUE=DATE:20270515
-DTEND;VALUE=DATE:20270516
-SUMMARY:IndyCar · Indianapolis Motor Speedway Road Course · Rennen (Start
- zeit folgt)
+DTSTAMP:20261216T160943Z
+DTSTART:20270515T180000Z
+DTEND:20270515T203000Z
+SUMMARY:IndyCar · Sonsio Grand Prix · Rennen
 LOCATION:IMS Road Course\, Indianapolis\, Indiana
-DESCRIPTION:IndyCar\nIndianapolis Motor Speedway Road Course\nZeiten ohne G
- ewähr. Quelle: indycar.com
+DESCRIPTION:IndyCar\nSonsio Grand Prix\nZeiten ohne Gewähr. Quelle: indyca
+ r.com
 CATEGORIES:IndyCar
 END:VEVENT
 BEGIN:VEVENT
 UID:indycar-2027-indianapolis-500-race@motorsport-kalender
-DTSTAMP:20261206T171809Z
-DTSTART;VALUE=DATE:20270530
-DTEND;VALUE=DATE:20270531
-SUMMARY:IndyCar · 111th Running of the Indianapolis 500 · Rennen (Startze
- it folgt)
+DTSTAMP:20261216T160943Z
+DTSTART:20270530T140000Z
+DTEND:20270530T163000Z
+SUMMARY:IndyCar · 111th Running of the Indianapolis 500 · Rennen
 LOCATION:Indianapolis Motor Speedway\, Indianapolis\, Indiana
 DESCRIPTION:IndyCar\n111th Running of the Indianapolis 500\nZeiten ohne Gew
  ähr. Quelle: indycar.com
@@ -153,55 +149,54 @@ CATEGORIES:IndyCar
 END:VEVENT
 BEGIN:VEVENT
 UID:indycar-2027-detroit-race@motorsport-kalender
-DTSTAMP:20261206T171809Z
-DTSTART;VALUE=DATE:20270606
-DTEND;VALUE=DATE:20270607
-SUMMARY:IndyCar · Streets of Detroit · Rennen (Startzeit folgt)
+DTSTAMP:20261216T160943Z
+DTSTART:20270606T163000Z
+DTEND:20270606T190000Z
+SUMMARY:IndyCar · Chevrolet Detroit Grand Prix · Rennen
 LOCATION:Streets of Detroit\, Detroit\, Michigan
-DESCRIPTION:IndyCar\nStreets of Detroit\nZeiten ohne Gewähr. Quelle: indyc
- ar.com
+DESCRIPTION:IndyCar\nChevrolet Detroit Grand Prix\nZeiten ohne Gewähr. Que
+ lle: indycar.com
 CATEGORIES:IndyCar
 END:VEVENT
 BEGIN:VEVENT
 UID:indycar-2027-wwtr-race@motorsport-kalender
-DTSTAMP:20261206T171809Z
-DTSTART;VALUE=DATE:20270613
-DTEND;VALUE=DATE:20270614
-SUMMARY:IndyCar · World Wide Technology Raceway · Rennen (Startzeit folgt
- )
+DTSTAMP:20261216T160943Z
+DTSTART:20270614T000000Z
+DTEND:20270614T023000Z
+SUMMARY:IndyCar · Bommarito Automotive Group 500 · Rennen
 LOCATION:World Wide Technology Raceway\, Madison\, Illinois
-DESCRIPTION:IndyCar\nWorld Wide Technology Raceway\nZeiten ohne Gewähr. Qu
- elle: indycar.com
+DESCRIPTION:IndyCar\nBommarito Automotive Group 500\nZeiten ohne Gewähr. Q
+ uelle: indycar.com
 CATEGORIES:IndyCar
 END:VEVENT
 BEGIN:VEVENT
 UID:indycar-2027-road-america-race@motorsport-kalender
-DTSTAMP:20261206T171809Z
-DTSTART;VALUE=DATE:20270627
-DTEND;VALUE=DATE:20270628
-SUMMARY:IndyCar · Road America · Rennen (Startzeit folgt)
+DTSTAMP:20261216T160943Z
+DTSTART:20270627T180000Z
+DTEND:20270627T203000Z
+SUMMARY:IndyCar · XPEL Grand Prix at Road America · Rennen
 LOCATION:Road America\, Elkhart Lake\, Wisconsin
-DESCRIPTION:IndyCar\nRoad America\nZeiten ohne Gewähr. Quelle: indycar.com
+DESCRIPTION:IndyCar\nXPEL Grand Prix at Road America\nZeiten ohne Gewähr. 
+ Quelle: indycar.com
 CATEGORIES:IndyCar
 END:VEVENT
 BEGIN:VEVENT
 UID:indycar-2027-mid-ohio-race@motorsport-kalender
-DTSTAMP:20261206T171809Z
-DTSTART;VALUE=DATE:20270704
-DTEND;VALUE=DATE:20270705
-SUMMARY:IndyCar · Mid-Ohio Sports Car Course · Rennen (Startzeit folgt)
+DTSTAMP:20261216T160943Z
+DTSTART:20270704T170000Z
+DTEND:20270704T193000Z
+SUMMARY:IndyCar · Honda Indy 200 at Mid-Ohio · Rennen
 LOCATION:Mid-Ohio Sports Car Course\, Lexington\, Ohio
-DESCRIPTION:IndyCar\nMid-Ohio Sports Car Course\nZeiten ohne Gewähr. Quell
+DESCRIPTION:IndyCar\nHonda Indy 200 at Mid-Ohio\nZeiten ohne Gewähr. Quell
  e: indycar.com
 CATEGORIES:IndyCar
 END:VEVENT
 BEGIN:VEVENT
 UID:indycar-2027-barcelona-race@motorsport-kalender
-DTSTAMP:20261206T171809Z
-DTSTART;VALUE=DATE:20270718
-DTEND;VALUE=DATE:20270719
-SUMMARY:IndyCar · Circuit de Barcelona-Catalunya · Rennen (Startzeit folg
- t)
+DTSTAMP:20261216T160943Z
+DTSTART:20270718T150000Z
+DTEND:20270718T173000Z
+SUMMARY:IndyCar · Circuit de Barcelona-Catalunya · Rennen
 LOCATION:Circuit de Barcelona-Catalunya\, Barcelona\, Spain
 DESCRIPTION:IndyCar\nCircuit de Barcelona-Catalunya\nZeiten ohne Gewähr. Q
  uelle: indycar.com
@@ -209,61 +204,57 @@ CATEGORIES:IndyCar
 END:VEVENT
 BEGIN:VEVENT
 UID:indycar-2027-portland-race@motorsport-kalender
-DTSTAMP:20261206T171809Z
-DTSTART;VALUE=DATE:20270801
-DTEND;VALUE=DATE:20270802
-SUMMARY:IndyCar · Portland International Raceway · Rennen (Startzeit folg
- t)
+DTSTAMP:20261216T160943Z
+DTSTART:20270801T183000Z
+DTEND:20270801T210000Z
+SUMMARY:IndyCar · OnlyBulls Grand Prix of Portland · Rennen
 LOCATION:Portland International Raceway\, Portland\, Oregon
-DESCRIPTION:IndyCar\nPortland International Raceway\nZeiten ohne Gewähr. Q
- uelle: indycar.com
+DESCRIPTION:IndyCar\nOnlyBulls Grand Prix of Portland\nZeiten ohne Gewähr.
+  Quelle: indycar.com
 CATEGORIES:IndyCar
 END:VEVENT
 BEGIN:VEVENT
 UID:indycar-2027-markham-race@motorsport-kalender
-DTSTAMP:20261206T171809Z
-DTSTART;VALUE=DATE:20270815
-DTEND;VALUE=DATE:20270816
-SUMMARY:IndyCar · Streets of Markham · Rennen (Startzeit folgt)
+DTSTAMP:20261216T160943Z
+DTSTART:20270815T160000Z
+DTEND:20270815T183000Z
+SUMMARY:IndyCar · Ontario Honda Dealers Indy at Markham · Rennen
 LOCATION:Streets of Markham\, Markham\, Ontario
-DESCRIPTION:IndyCar\nStreets of Markham\nZeiten ohne Gewähr. Quelle: indyc
- ar.com
+DESCRIPTION:IndyCar\nOntario Honda Dealers Indy at Markham\nZeiten ohne Gew
+ ähr. Quelle: indycar.com
 CATEGORIES:IndyCar
 END:VEVENT
 BEGIN:VEVENT
 UID:indycar-2027-milwaukee-race1-race@motorsport-kalender
-DTSTAMP:20261206T171809Z
-DTSTART;VALUE=DATE:20270828
-DTEND;VALUE=DATE:20270829
-SUMMARY:IndyCar · Milwaukee Mile - Race 1 (Rennen 1) · Rennen (Startzeit 
- folgt)
+DTSTAMP:20261216T160943Z
+DTSTART:20270828T193000Z
+DTEND:20270828T220000Z
+SUMMARY:IndyCar · Snap-on INDYCAR Weekend Race 1 (Rennen 1) · Rennen
 LOCATION:Milwaukee Mile\, West Allis\, Wisconsin
-DESCRIPTION:IndyCar\nMilwaukee Mile - Race 1 (Rennen 1)\nZeiten ohne Gewäh
- r. Quelle: indycar.com
+DESCRIPTION:IndyCar\nSnap-on INDYCAR Weekend Race 1 (Rennen 1)\nZeiten ohne
+  Gewähr. Quelle: indycar.com
 CATEGORIES:IndyCar
 END:VEVENT
 BEGIN:VEVENT
 UID:indycar-2027-milwaukee-race2-race@motorsport-kalender
-DTSTAMP:20261206T171809Z
-DTSTART;VALUE=DATE:20270829
-DTEND;VALUE=DATE:20270830
-SUMMARY:IndyCar · Milwaukee Mile - Race 2 (Rennen 2) · Rennen (Startzeit 
- folgt)
+DTSTAMP:20261216T160943Z
+DTSTART:20270829T170000Z
+DTEND:20270829T193000Z
+SUMMARY:IndyCar · Snap-on INDYCAR Weekend Race 2 (Rennen 2) · Rennen
 LOCATION:Milwaukee Mile\, West Allis\, Wisconsin
-DESCRIPTION:IndyCar\nMilwaukee Mile - Race 2 (Rennen 2)\nZeiten ohne Gewäh
- r. Quelle: indycar.com
+DESCRIPTION:IndyCar\nSnap-on INDYCAR Weekend Race 2 (Rennen 2)\nZeiten ohne
+  Gewähr. Quelle: indycar.com
 CATEGORIES:IndyCar
 END:VEVENT
 BEGIN:VEVENT
 UID:indycar-2027-laguna-seca-race@motorsport-kalender
-DTSTAMP:20261206T171809Z
-DTSTART;VALUE=DATE:20270905
-DTEND;VALUE=DATE:20270906
-SUMMARY:IndyCar · WeatherTech Raceway Laguna Seca · Rennen (Startzeit fol
- gt)
+DTSTAMP:20261216T160943Z
+DTSTART:20270905T183000Z
+DTEND:20270905T210000Z
+SUMMARY:IndyCar · INDYCAR Grand Prix of Monterey · Rennen
 LOCATION:WeatherTech Raceway Laguna Seca\, Monterey\, California
-DESCRIPTION:IndyCar\nWeatherTech Raceway Laguna Seca\nZeiten ohne Gewähr. 
- Quelle: indycar.com
+DESCRIPTION:IndyCar\nINDYCAR Grand Prix of Monterey\nZeiten ohne Gewähr. Q
+ uelle: indycar.com
 CATEGORIES:IndyCar
 END:VEVENT
 END:VCALENDAR
